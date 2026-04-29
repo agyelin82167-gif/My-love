@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Floating Background with Heavy Glowing */
+        .floating-text {
+            position: absolute;
+            color: #ff3860;
+            font-size: 18px;
+            white-space: nowrap;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            font-weight: bold;
+            /* Strong Neon Glow Layering */
+            text-shadow: 0 0 5px #fff, 
+                         0 0 10px #ff3860, 
+                         0 0 20px #ff3860, 
+                         0 0 40px #ff3860;
+            animation: glow-pulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-pulse {
+            from { opacity: 0.4; filter: blur(1px); }
+            to { opacity: 0.9; filter: blur(0px); }
+        }
+
+        /* Heart Container */
+        .heart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .heart-half {
+            position: absolute;
+            width: 100px;
+            height: 160px;
+            background-color: #ff3860;
+            border-radius: 50px 50px 0 0;
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 30px #ff3860;
+        }
+
+        .left { transform: rotate(-45deg); left: 30px; }
+        .right { transform: rotate(45deg); left: 70px; }
+
+        /* Broken Heart Animation */
+        .broken .left {
+            transform: rotate(-70deg) translate(-200px, -150px);
+            opacity: 0;
+        }
+
+        .broken .right {
+            transform: rotate(70deg) translate(200px, -150px);
+            opacity: 0;
+        }
+
+        /* Message Wrapper */
+        .message-wrapper {
+            position: absolute;
+            opacity: 0;
+            text-align: center;
+            transition: opacity 2s ease 1.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .message-text {
+            font-size: 50px;
+            font-weight: 900;
+            background: linear-gradient(to right, #ff3860, #ffb6c1, #00ff88, #38b6ff, #ff3860);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: color-shift 5s linear infinite;
+            margin: 40px;
+        }
+
+        @keyframes color-shift {
+            to { background-position: 200% center; }
+        }
+
+        /* Flower Emojis */
+        .flower {
+            font-size: 55px;
+            position: absolute;
+            animation: sway 3s ease-in-out infinite alternate;
+            z-index: 20;
+        }
+
+        .f1 { top: -70px; left: -70px; }
+        .f2 { top: -70px; right: -70px; }
+        .f3 { bottom: -70px; left: -70px; }
+        .f4 { bottom: -70px; right: -70px; }
+
+        @keyframes sway {
+            from { transform: rotate(-15deg) scale(1); }
+            to { transform: rotate(15deg) scale(1.1); }
+        }
+
+        .show { opacity: 1 !important; }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container" id="heart" onclick="breakHeart()">
+        <div class="heart-half left"></div>
+        <div class="heart-half right"></div>
+    </div>
+
+    <div class="message-wrapper" id="message">
+        <div style="position: relative;">
+            <span class="flower f1">ðŸŒ¸</span>
+            <span class="flower f2">ðŸŒº</span>
+            <h1 class="message-text">Can you love me again?</h1>
+            <span class="flower f3">ðŸŒ·</span>
+            <span class="flower f4">ðŸŒ¹</span>
+        </div>
+    </div>
+
+    <script>
+        // Floating Background Glow Text
+        const bgText = "I Love You";
+        for (let i = 0; i < 25; i++) {
+            const el = document.createElement('div');
+            el.className = 'floating-text';
+            el.innerText = bgText;
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = Math.random() * 100 + 'vh';
+            document.body.appendChild(el);
+            moveSlowly(el);
+        }
+
+        function moveSlowly(el) {
+            let x = parseFloat(el.style.left);
+            let y = parseFloat(el.style.top);
+            let dx = (Math.random() - 0.5) * 0.4;
+            let dy = (Math.random() - 0.5) * 0.4;
+
+            function step() {
+                x += dx; y += dy;
+                if (x < 0 || x > 100) dx *= -1;
+                if (y < 0 || y > 100) dy *= -1;
+                el.style.left = x + 'vw';
+                el.style.top = y + 'vh';
+                requestAnimationFrame(step);
+            }
+            step();
+        }
+
+        function breakHeart() {
+            document.getElementById('heart').classList.add('broken');
+            document.getElementById('message').classList.add('show');
+        }
+    </script>
+</body>
+</html>
